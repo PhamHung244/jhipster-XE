@@ -1,0 +1,53 @@
+<div>
+    <form nz-form [formGroup]="formGroup" (ngSubmit)="submitForm()">
+      <nz-form-item>
+        <nz-form-label [nzLabelAlign]="'left'" [nzSpan]="7" nzRequired>Tên</nz-form-label>
+        <nz-form-control [nzSpan]="12" nzValidatingTip="Validating..." nzErrorTip="Vui lòng nhập tên!">
+          <input nz-input formControlName="name" placeholder="Tên" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzLabelAlign]="'left'" [nzSpan]="7">Loại</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+          <nz-select formControlName="type">
+            <nz-option [nzValue]="1" nzLabel="Nhập khẩu"></nz-option>
+            <nz-option [nzValue]="2" nzLabel="Nội địa"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzLabelAlign]="'left'" [nzSpan]="7" >Ngày mua</nz-form-label>
+        <nz-form-control [nzSpan]="12">
+              <nz-date-picker style="width: 100%;" nzFormat="dd/MM/yyyy" formControlName="purchaseDate" [nzDateRender]="tplLunarRender" nzPlaceHolder="Chọn ngày"></nz-date-picker>
+                  <ng-template #tplLunarRender let-current>
+      <div style="font-size: 12px; line-height: 1;">{{ getDateDay(current) }}</div>
+      <div class="l" style="font-size: 10px; opacity: .95;" [class.special]="isSpecial(current)">
+      {{ lunarText(current) }}
+    </div>
+    </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzLabelAlign]="'left'" [nzSpan]="7" >Ngày đăng ký</nz-form-label>
+        <nz-form-control [nzSpan]="12" nzErrorTip="Ngày đăng ký">
+                        <nz-date-picker style="width: 100%;" nzFormat="dd/MM/yyyy" formControlName="registrationDate" [nzDateRender]="tplLunarRenderRegis" nzPlaceHolder="Chọn ngày"></nz-date-picker>
+                  <ng-template #tplLunarRenderRegis let-current>
+      <div style="font-size: 12px; line-height: 1;">{{ getDateDay(current) }}</div>
+      <div class="l" style="font-size: 10px; opacity: .95;" [class.special]="isSpecial(current)">
+      {{ lunarText(current) }}
+    </div>
+    </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      
+      <!-- <nz-form-item>
+        <nz-form-control [nzOffset]="7" [nzSpan]="12">
+          <button nz-button nzType="primary">Submit</button>
+        </nz-form-control>
+      </nz-form-item> -->
+    </form>
+          <div class="d-flex justify-content-end" style="gap: 12px;;">
+        <button nz-button nzType="default" (click)="handleCancel()">Huỷ</button>
+        <button nz-button nzType="primary" (click)="handleOk()" [nzLoading]="isConfirmLoading">{{idItem? 'Cập nhật' : 'Lưu'}}</button>
+      </div>
+</div>
